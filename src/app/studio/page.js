@@ -1,0 +1,186 @@
+import Link from 'next/link';
+
+export const metadata = {
+    title: 'Notre Studio',
+    description: 'Studio d\'enregistrement professionnel : prise de son, mixage, mastering, réalisation de clips.',
+};
+
+export default function Studio() {
+    const equipment = [
+        { category: 'Enregistrement', items: ['Microphones professionnels', 'Préamplis haut de gamme', 'Interface audio numérique', 'Câblerie blindée'] },
+        { category: 'Mixage & Mastering', items: ['Table de mixage numérique', 'Moniteurs de précision', 'Traitement acoustique', 'Plugins professionnels'] },
+        { category: 'Instruments', items: ['Piano à queue', 'Guitares acoustiques', 'Batterie complète', 'Claviers MIDI'] },
+        { category: 'Vidéo', items: ['Caméras 4K', 'Éclairage studio', 'Fond vert', 'Logiciels de montage'] },
+    ];
+
+    const services = [
+        {
+            icon: 'fa-microphone-alt',
+            title: 'Enregistrement',
+            desc: 'Prise de son professionnelle pour voix et instruments dans une cabine traitée acoustiquement.',
+            price: 'Sur devis',
+        },
+        {
+            icon: 'fa-sliders-h',
+            title: 'Mixage',
+            desc: 'Équilibrage, égalisation, compression et effets pour un rendu sonore optimal.',
+            price: 'Sur devis',
+        },
+        {
+            icon: 'fa-compact-disc',
+            title: 'Mastering',
+            desc: 'Finalisation du son pour une diffusion sur toutes les plateformes (streaming, CD, vinyle).',
+            price: 'Sur devis',
+        },
+        {
+            icon: 'fa-video',
+            title: 'Réalisation de clips',
+            desc: 'Production complète : scénario, tournage, montage et étalonnage professionnel.',
+            price: 'Sur devis',
+        },
+        {
+            icon: 'fa-broadcast-tower',
+            title: 'Captation live',
+            desc: 'Enregistrement multicanal de vos concerts et événements avec matériel mobile.',
+            price: 'Sur devis',
+        },
+        {
+            icon: 'fa-music',
+            title: 'Production musicale',
+            desc: 'Arrangements, composition, programmation et direction artistique de votre projet.',
+            price: 'Sur devis',
+        },
+    ];
+
+    const gallery = [
+        '/img/studio/gallery1.jpg',
+        '/img/studio/gallery2.jpg',
+        '/img/studio/gallery3.jpg',
+        '/img/studio/gallery4.jpg',
+        '/img/studio/gallery5.jpg',
+        '/img/studio/gallery6.jpg',
+    ];
+
+    return (
+        <>
+            {/* Hero Studio */}
+            <section className="section-padding">
+                <div className="container">
+                    <div className="row align-items-center g-5">
+                        <div className="col-lg-7">
+              <span className="badge mb-3 px-3 py-2" style={{ background: 'var(--gold)', color: '#0a0a0f' }}>
+                Espace professionnel
+              </span>
+                            <h1 className="hero-title mb-3">
+                                Notre <span className="gold">Studio</span>
+                            </h1>
+                            <p className="lead" style={{ color: 'var(--text-muted)' }}>
+                                Un espace entièrement dédié à la création musicale, équipé pour l&apos;enregistrement,
+                                le mixage, le mastering et la production audiovisuelle.
+                            </p>
+                            <div className="d-flex gap-3 mt-4 flex-wrap">
+                                <a href="#services" className="btn btn-gold">Voir les services</a>
+                                <a href="#gallery" className="btn btn-outline-gold">Galerie</a>
+                            </div>
+                        </div>
+                        <div className="col-lg-5">
+                            <div className="glass-card p-2">
+                                <img
+                                    src="/img/studio/studio-hero.jpg"
+                                    alt="Studio Infinite Sound"
+                                    className="w-100 rounded-3"
+                                    style={{ height: 350, objectFit: 'cover' }}
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Équipement */}
+            <section className="section-padding" style={{ background: 'var(--surface)' }}>
+                <div className="container">
+                    <h2 className="section-title text-center mb-5">Notre <span className="gold">équipement</span></h2>
+                    <div className="row g-4">
+                        {equipment.map((cat, index) => (
+                            <div className="col-md-6 col-lg-3" key={index}>
+                                <div className="glass-card p-4 h-100">
+                                    <h5 className="mb-3" style={{ color: 'var(--gold)' }}>{cat.category}</h5>
+                                    <ul className="list-unstyled mb-0">
+                                        {cat.items.map((item, i) => (
+                                            <li key={i} className="mb-2 d-flex align-items-center gap-2">
+                                                <i className="fas fa-check-circle" style={{ color: 'var(--gold)', fontSize: '0.8rem' }}></i>
+                                                <span style={{ fontSize: '0.9rem' }}>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Services */}
+            <section className="section-padding" id="services">
+                <div className="container">
+                    <h2 className="section-title text-center mb-5">Nos <span className="gold">prestations</span></h2>
+                    <div className="row g-4">
+                        {services.map((service, index) => (
+                            <div className="col-md-6 col-lg-4" key={index}>
+                                <div className="glass-card p-4 h-100">
+                                    <div className="d-flex align-items-start gap-3 mb-3">
+                                        <i className={`fas ${service.icon} fa-2x`} style={{ color: 'var(--gold)' }}></i>
+                                        <div>
+                                            <h5 className="mb-1">{service.title}</h5>
+                                            <span className="badge" style={{ background: 'var(--gold)', color: '#0a0a0f' }}>
+                        {service.price}
+                      </span>
+                                        </div>
+                                    </div>
+                                    <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>{service.desc}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Galerie */}
+            <section className="section-padding" style={{ background: 'var(--surface)' }} id="gallery">
+                <div className="container">
+                    <h2 className="section-title text-center mb-5">Galerie <span className="gold">photos</span></h2>
+                    <div className="row g-3">
+                        {gallery.map((img, index) => (
+                            <div className="col-6 col-md-4" key={index}>
+                                <div className="glass-card overflow-hidden">
+                                    <img
+                                        src={img}
+                                        alt={`Studio ${index + 1}`}
+                                        className="w-100"
+                                        style={{ height: 200, objectFit: 'cover', transition: 'transform 0.3s ease' }}
+                                    />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* CTA */}
+            <section className="section-padding text-center">
+                <div className="container">
+                    <div className="glass-card p-5">
+                        <h2 className="section-title">Prêt à <span className="gold">créer</span> ?</h2>
+                        <p className="lead mb-4" style={{ color: 'var(--text-muted)' }}>
+                            Contactez-nous pour discuter de votre projet musical ou audiovisuel.
+                        </p>
+                        <Link href="/contact" className="btn btn-gold btn-lg">
+                            <i className="fas fa-paper-plane me-2"></i>Demander un devis
+                        </Link>
+                    </div>
+                </div>
+            </section>
+        </>
+    );
+}
