@@ -13,8 +13,8 @@ export default function Footer() {
                         <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', textAlign: 'justify' }}>
                             Orchestre & Maison de Production, Studio Semi Professionnel d&apos;enregistrement, réalisation de clips
                             et captation live.
-                            <p style={{fontStyle: "italic"}}>« Connecter la terre au ciel par la musique. »</p>
                         </p>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', textAlign: 'justify', fontStyle: "italic"}}>« Connecter la terre au ciel par la musique. »</p>
                     </div>
 
                     {/* Colonne 2 - Navigation */}
@@ -28,6 +28,9 @@ export default function Footer() {
                                 { href: '/orchestre', label: 'Orchestre' },
                                 { href: '/compositions', label: 'Œuvres' },
                                 { href: '/contact', label: 'Contact' },
+                                { href: '/actualites', label: 'Actualités' },
+                                { href: '/evenements', label: 'Événements' },
+                                { href: '/presse', label: 'Presse' },
                             ].map(({ href, label }) => (
                                 <li key={href} className="mb-2">
                                     <Link href={href} style={{ color: 'var(--text-muted)', textDecoration: 'none', transition: 'color 0.3s' }}>
@@ -95,6 +98,22 @@ export default function Footer() {
                                 S&apos;abonner
                             </button>
                         </div>
+                    </div>
+                    {/* LEGAL */}
+                    <div className="col-lg-2 col-md-6">
+                        <h6 className="mb-3">Légal</h6>
+                        <ul className="list-unstyled">
+                            <li className="mb-2">
+                                <Link href="/mentions-legales" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
+                                    Mentions légales
+                                </Link>
+                            </li>
+                            <li className="mb-2">
+                                <Link href="/presse" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
+                                    Presse
+                                </Link>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 

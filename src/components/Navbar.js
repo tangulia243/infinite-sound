@@ -13,6 +13,8 @@ export default function Navbar() {
         { href: '/studio', label: 'Studio' },
         { href: '/orchestre', label: 'Orchestre' },
         { href: '/compositions', label: 'Œuvres' },
+        { href: '/actualites', label: 'Actualités' },
+        { href: '/evenements', label: 'Événements' },
         { href: '/contact', label: 'Contact' },
     ];
 

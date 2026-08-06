@@ -1,13 +1,10 @@
 import Link from 'next/link';
 import CompositionsList from '@/components/CompositionsList';
+import DiscographySection from '@/components/DiscographySection';
 
 export const metadata = {
     title: 'Notre Catalogue',
-    description: '50 titres harmonisés prêts à prendre vie. Découvrez notre répertoire complet.',
-    openGraph: {
-        title: 'Notre Catalogue | Infinite Sound',
-        description: '50 titres harmonisés prêts à prendre vie. Découvrez notre répertoire complet.',
-    },
+    description: '50 titres harmonisés prêts à prendre vie. Découvrez notre répertoire complet et notre discographie.',
 };
 
 export default function Compositions() {
@@ -22,12 +19,20 @@ export default function Compositions() {
                 50 titres harmonisés
               </span>
                             <h1 className="hero-title mb-3">
-                                Notre <span className="gold">Catalogue</span>
+                                Notre <span className="gold">Musique</span>
                             </h1>
                             <p className="lead" style={{ color: 'var(--text-muted)' }}>
-                                Un répertoire riche et varié, prêt à être enregistré et partagé avec le monde.
-                                Chaque titre est une pièce unique de notre univers musical.
+                                Un répertoire riche et varié, des singles aux albums, chaque titre est une pièce unique
+                                de notre univers musical. Cliquez sur un album pour découvrir son histoire.
                             </p>
+                            <div className="d-flex gap-3 mt-4">
+                                <a href="#catalogue" className="btn btn-gold">
+                                    <i className="fas fa-list me-2"></i>Catalogue complet
+                                </a>
+                                <a href="#discography" className="btn btn-outline-gold">
+                                    <i className="fas fa-compact-disc me-2"></i>Discographie
+                                </a>
+                            </div>
                         </div>
                         <div className="col-lg-5">
                             <div className="glass-card p-5 text-center">
@@ -42,15 +47,31 @@ export default function Compositions() {
                 </div>
             </section>
 
-            {/* Liste interactive */}
-            <section className="section-padding" style={{ background: 'var(--surface)' }}>
+            {/* ===== CATALOGUE (Titres filtrés) ===== */}
+            <section className="section-padding" style={{ background: 'var(--surface)' }} id="catalogue">
                 <div className="container">
+                    <h2 className="section-title text-center mb-5">
+                        Catalogue <span className="gold">complet</span>
+                    </h2>
                     <CompositionsList />
                 </div>
             </section>
 
+            {/* ===== DISCOGRAPHIE ===== */}
+            <section className="section-padding" id="discography">
+                <div className="container">
+                    <h2 className="section-title text-center mb-2">
+                        Notre <span className="gold">Discographie</span>
+                    </h2>
+                    <p className="text-center mb-5" style={{ color: 'var(--text-muted)' }}>
+                        Singles, EPs et Albums : cliquez sur une pochette pour découvrir l&apos;histoire derrière chaque projet
+                    </p>
+                    <DiscographySection />
+                </div>
+            </section>
+
             {/* CTA */}
-            <section className="section-padding text-center">
+            <section className="section-padding text-center" style={{ background: 'var(--surface)' }}>
                 <div className="container">
                     <div className="glass-card p-5">
                         <h2 className="section-title">

@@ -102,12 +102,12 @@ export default function Contact() {
                             <h5 className="mb-3">Suivez-nous</h5>
                             <div className="d-flex gap-2 flex-wrap">
                                 {[
-                                    { icon: 'fa-instagram', label: 'Instagram', href: '#' },
-                                    { icon: 'fa-youtube', label: 'YouTube', href: '#' },
-                                    { icon: 'fa-facebook', label: 'Facebook', href: '#' },
-                                    { icon: 'fa-tiktok', label: 'TikTok', href: '#' },
-                                    { icon: 'fa-spotify', label: 'Spotify', href: '#' },
-                                    { icon: 'fa-apple', label: 'Apple Music', href: '#' },
+                                    { icon: 'fa-instagram', label: 'Instagram', href: '#', rel: "noopener noreferrer" },
+                                    { icon: 'fa-youtube', label: 'YouTube', href: '#', rel: "noopener noreferrer" },
+                                    { icon: 'fa-facebook', label: 'Facebook', href: '#', rel: "noopener noreferrer" },
+                                    { icon: 'fa-tiktok', label: 'TikTok', href: '#', rel: "noopener noreferrer"},
+                                    { icon: 'fa-spotify', label: 'Spotify', href: '#', rel: "noopener noreferrer" },
+                                    { icon: 'fa-apple', label: 'Apple Music', href: '#', rel: "noopener noreferrer" },
                                 ].map(({ icon, label, href }) => (
                                     <a
                                         key={label}

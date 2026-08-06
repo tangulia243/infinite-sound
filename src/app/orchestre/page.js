@@ -2,12 +2,8 @@ import Link from 'next/link';
 import OrchestreForm from '@/components/OrchestreForm';
 
 export const metadata = {
-    title: 'Rejoindre l\'Orchestre',
+    title: "Rejoindre l'Orchestre",
     description: 'Chantres, musiciens, techniciens : candidatez pour rejoindre l\'orchestre Infinite Sound.',
-    openGraph: {
-        title: 'Rejoindre l\'Orchestre | Infinite Sound',
-        description: 'Chantres, musiciens, techniciens : candidatez pour rejoindre l\'orchestre Infinite Sound.',
-    },
 };
 
 export default function Orchestre() {
@@ -45,6 +41,61 @@ export default function Orchestre() {
         { step: '4', icon: 'fa-handshake', title: 'Intégration', desc: 'Bienvenue dans l\'orchestre Infinite Sound !' },
     ];
 
+    // ===== ÉQUIPE ORCHESTRE =====
+    const orchestreTeam = [
+        {
+            name: 'Votre Nom',
+            role: 'Chef d\'Orchestre, Fondateur',
+            image: '/img/members/founder.jpg',
+            voice: 'Ténor',
+            socials: { instagram: '#', youtube: '#', spotify: '#' },
+        },
+        {
+            name: 'Voix Céleste',
+            role: 'Chantre Lead',
+            image: '/img/members/singer.jpg',
+            voice: 'Soprano',
+            socials: { instagram: '#', tiktok: '#' },
+        },
+        {
+            name: 'Musicien Talent',
+            role: 'Pianiste Principal',
+            image: '/img/members/musician.jpg',
+            voice: 'Piano / Clavier',
+            socials: { instagram: '#', youtube: '#' },
+        },
+        {
+            name: 'Voix d\'Or',
+            role: 'Chantre',
+            image: '/img/members/singer.jpg',
+            voice: 'Alto',
+            socials: { instagram: '#' },
+        },
+        {
+            name: 'Rythme Sacré',
+            role: 'Batteur',
+            image: '/img/members/musician.jpg',
+            voice: 'Batterie / Percussions',
+            socials: { instagram: '#', youtube: '#' },
+        },
+        {
+            name: 'Cordes Célestes',
+            role: 'Guitariste',
+            image: '/img/members/musician.jpg',
+            voice: 'Guitare Lead',
+            socials: { instagram: '#', tiktok: '#' },
+        },
+    ];
+
+    const postesOuverts = [
+        { poste: 'Chantre (Basse)', urgent: true },
+        { poste: 'Chantre (Ténor)', urgent: true },
+        { poste: 'Bassiste', urgent: false },
+        { poste: 'Claviériste', urgent: false },
+        { poste: 'Choriste (Soprano)', urgent: false },
+        { poste: 'Technicien Son', urgent: true },
+    ];
+
     return (
         <>
             {/* Hero */}
@@ -62,8 +113,11 @@ export default function Orchestre() {
                                 Nous recherchons des talents passionnés pour former un collectif unique,
                                 porté par la foi et l&apos;excellence musicale.
                             </p>
-                            <a href="#candidature" className="btn btn-gold mt-3">
-                                <i className="fas fa-paper-plane me-2"></i>Candidater maintenant
+                            <a href="#equipe" className="btn btn-gold mt-3 me-3">
+                                <i className="fas fa-users me-2"></i>Voir l&apos;équipe
+                            </a>
+                            <a href="#candidature" className="btn btn-outline-gold mt-3">
+                                <i className="fas fa-paper-plane me-2"></i>Candidater
                             </a>
                         </div>
                         <div className="col-lg-5">
@@ -79,8 +133,94 @@ export default function Orchestre() {
                 </div>
             </section>
 
+            {/* ===== ÉQUIPE DE L'ORCHESTRE ===== */}
+            <section className="section-padding" style={{ background: 'var(--surface)' }} id="equipe">
+                <div className="container">
+                    <h2 className="section-title text-center mb-2">
+                        L&apos;<span className="gold">Équipe</span> Orchestre
+                    </h2>
+                    <p className="text-center mb-5" style={{ color: 'var(--text-muted)' }}>
+                        Les voix et instruments qui donnent vie à Infinite Sound
+                    </p>
+
+                    {/* Membres actuels */}
+                    <div className="row g-4 mb-5">
+                        {orchestreTeam.map((member, index) => (
+                            <div className="col-md-6 col-lg-4" key={index}>
+                                <div className="glass-card p-4 text-center h-100">
+                                    <div className="mb-3">
+                                        <img
+                                            src={member.image}
+                                            alt={member.name}
+                                            className="rounded-circle"
+                                            width="100"
+                                            height="100"
+                                            style={{ objectFit: 'cover', border: '3px solid var(--gold)' }}
+                                        />
+                                    </div>
+                                    <h6 className="mb-1">{member.name}</h6>
+                                    <p className="mb-1" style={{ color: 'var(--gold)', fontSize: '0.85rem', fontWeight: 600 }}>
+                                        {member.role}
+                                    </p>
+                                    <p className="mb-3" style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+                                        {member.voice}
+                                    </p>
+                                    <div className="d-flex justify-content-center gap-2">
+                                        {member.socials.instagram && (
+                                            <a href={member.socials.instagram} className="social-icon-mini" title="Instagram">
+                                                <i className="fab fa-instagram"></i>
+                                            </a>
+                                        )}
+                                        {member.socials.youtube && (
+                                            <a href={member.socials.youtube} className="social-icon-mini" title="YouTube">
+                                                <i className="fab fa-youtube"></i>
+                                            </a>
+                                        )}
+                                        {member.socials.spotify && (
+                                            <a href={member.socials.spotify} className="social-icon-mini" title="Spotify">
+                                                <i className="fab fa-spotify"></i>
+                                            </a>
+                                        )}
+                                        {member.socials.tiktok && (
+                                            <a href={member.socials.tiktok} className="social-icon-mini" title="TikTok">
+                                                <i className="fab fa-tiktok"></i>
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Postes ouverts */}
+                    <h3 className="text-center mb-4">
+                        Postes <span className="gold">ouverts</span>
+                    </h3>
+                    <div className="row g-3">
+                        {postesOuverts.map((item, index) => (
+                            <div className="col-md-4 col-lg-3" key={index}>
+                                <div className="glass-card p-3 d-flex align-items-center gap-3">
+                                    {item.urgent && (
+                                        <span className="badge" style={{ background: '#dc3545', color: '#fff', fontSize: '0.7rem' }}>
+                      Urgent
+                    </span>
+                                    )}
+                                    <span style={{ fontSize: '0.9rem', fontWeight: 500 }}>{item.poste}</span>
+                                    <i className="fas fa-user-plus ms-auto" style={{ color: 'var(--gold)' }}></i>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="text-center mt-4">
+                        <a href="#candidature" className="btn btn-gold">
+                            <i className="fas fa-paper-plane me-2"></i>Postuler maintenant
+                        </a>
+                    </div>
+                </div>
+            </section>
+
             {/* Rôles */}
-            <section className="section-padding" style={{ background: 'var(--surface)' }}>
+            <section className="section-padding">
                 <div className="container">
                     <h2 className="section-title text-center mb-5">Profils <span className="gold">recherchés</span></h2>
                     <div className="row g-4">
@@ -111,7 +251,7 @@ export default function Orchestre() {
             </section>
 
             {/* Processus */}
-            <section className="section-padding">
+            <section className="section-padding" style={{ background: 'var(--surface)' }}>
                 <div className="container">
                     <h2 className="section-title text-center mb-5">Comment <span className="gold">postuler</span></h2>
                     <div className="row g-4">
@@ -139,7 +279,7 @@ export default function Orchestre() {
             </section>
 
             {/* Formulaire */}
-            <section className="section-padding" style={{ background: 'var(--surface)' }} id="candidature">
+            <section className="section-padding" id="candidature">
                 <div className="container">
                     <h2 className="section-title text-center mb-5">Formulaire de <span className="gold">candidature</span></h2>
                     <div className="row justify-content-center">

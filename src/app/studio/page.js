@@ -18,37 +18,31 @@ export default function Studio() {
             icon: 'fa-microphone-alt',
             title: 'Enregistrement',
             desc: 'Prise de son professionnelle pour voix et instruments dans une cabine traitée acoustiquement.',
-            price: 'Sur devis',
         },
         {
             icon: 'fa-sliders-h',
             title: 'Mixage',
             desc: 'Équilibrage, égalisation, compression et effets pour un rendu sonore optimal.',
-            price: 'Sur devis',
         },
         {
             icon: 'fa-compact-disc',
             title: 'Mastering',
             desc: 'Finalisation du son pour une diffusion sur toutes les plateformes (streaming, CD, vinyle).',
-            price: 'Sur devis',
         },
         {
             icon: 'fa-video',
             title: 'Réalisation de clips',
             desc: 'Production complète : scénario, tournage, montage et étalonnage professionnel.',
-            price: 'Sur devis',
         },
         {
             icon: 'fa-broadcast-tower',
             title: 'Captation live',
             desc: 'Enregistrement multicanal de vos concerts et événements avec matériel mobile.',
-            price: 'Sur devis',
         },
         {
             icon: 'fa-music',
             title: 'Production musicale',
             desc: 'Arrangements, composition, programmation et direction artistique de votre projet.',
-            price: 'Sur devis',
         },
     ];
 
@@ -61,9 +55,50 @@ export default function Studio() {
         '/img/studio/gallery6.jpg',
     ];
 
+    // ===== ÉQUIPE STUDIO =====
+    const studioTeam = [
+        {
+            name: 'Votre Nom',
+            role: 'Ingénieur du Son Principal',
+            image: '/img/members/founder.jpg',
+            specialite: 'Mixage & Mastering',
+            socials: { instagram: '#', linkedin: '#' },
+        },
+        {
+            name: 'Tech Pro',
+            role: 'Ingénieur du Son',
+            image: '/img/members/musician.jpg',
+            specialite: 'Enregistrement & Prise de son',
+            socials: { instagram: '#' },
+        },
+        {
+            name: 'Réalisateur Vision',
+            role: 'Réalisateur Vidéo',
+            image: '/img/members/singer.jpg',
+            specialite: 'Clips & Captation live',
+            socials: { instagram: '#', youtube: '#', vimeo: '#' },
+        },
+        {
+            name: 'Assistant Studio',
+            role: 'Assistant Ingénieur',
+            image: '/img/members/musician.jpg',
+            specialite: 'Édition & Post-production',
+            socials: { instagram: '#' },
+        },
+    ];
+
+    const techStack = [
+        { name: 'Pro Tools', icon: 'fa-headphones' },
+        { name: 'Logic Pro X', icon: 'fa-laptop' },
+        { name: 'Ableton Live', icon: 'fa-wave-square' },
+        { name: 'FL Studio', icon: 'fa-music' },
+        { name: 'DaVinci Resolve', icon: 'fa-video' },
+        { name: 'Adobe Premiere', icon: 'fa-film' },
+    ];
+
     return (
         <>
-            {/* Hero Studio */}
+            {/* Hero */}
             <section className="section-padding">
                 <div className="container">
                     <div className="row align-items-center g-5">
@@ -79,7 +114,8 @@ export default function Studio() {
                                 le mixage, le mastering et la production audiovisuelle.
                             </p>
                             <div className="d-flex gap-3 mt-4 flex-wrap">
-                                <a href="#services" className="btn btn-gold">Voir les services</a>
+                                <a href="#equipe" className="btn btn-gold">Voir l&apos;équipe</a>
+                                <a href="#services" className="btn btn-outline-gold">Services</a>
                                 <a href="#gallery" className="btn btn-outline-gold">Galerie</a>
                             </div>
                         </div>
@@ -97,8 +133,84 @@ export default function Studio() {
                 </div>
             </section>
 
+            {/* ===== ÉQUIPE STUDIO ===== */}
+            <section className="section-padding" style={{ background: 'var(--surface)' }} id="equipe">
+                <div className="container">
+                    <h2 className="section-title text-center mb-2">
+                        L&apos;<span className="gold">Équipe</span> Technique
+                    </h2>
+                    <p className="text-center mb-5" style={{ color: 'var(--text-muted)' }}>
+                        Les professionnels derrière la console et les caméras
+                    </p>
+
+                    {/* Membres */}
+                    <div className="row g-4 mb-5">
+                        {studioTeam.map((member, index) => (
+                            <div className="col-md-6 col-lg-3" key={index}>
+                                <div className="glass-card p-4 text-center h-100">
+                                    <div className="mb-3">
+                                        <img
+                                            src={member.image}
+                                            alt={member.name}
+                                            className="rounded-circle"
+                                            width="100"
+                                            height="100"
+                                            style={{ objectFit: 'cover', border: '3px solid var(--gold)' }}
+                                        />
+                                    </div>
+                                    <h6 className="mb-1">{member.name}</h6>
+                                    <p className="mb-1" style={{ color: 'var(--gold)', fontSize: '0.85rem', fontWeight: 600 }}>
+                                        {member.role}
+                                    </p>
+                                    <p className="mb-3" style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+                                        {member.specialite}
+                                    </p>
+                                    <div className="d-flex justify-content-center gap-2">
+                                        {member.socials.instagram && (
+                                            <a href={member.socials.instagram} rel="noopener noreferrer" className="social-icon-mini" title="Instagram">
+                                                <i className="fab fa-instagram"></i>
+                                            </a>
+                                        )}
+                                        {member.socials.youtube && (
+                                            <a href={member.socials.youtube} rel="noopener noreferrer" className="social-icon-mini" title="YouTube">
+                                                <i className="fab fa-youtube"></i>
+                                            </a>
+                                        )}
+                                        {member.socials.linkedin && (
+                                            <a href={member.socials.linkedin} rel="noopener noreferrer" className="social-icon-mini" title="LinkedIn">
+                                                <i className="fab fa-linkedin-in"></i>
+                                            </a>
+                                        )}
+                                        {member.socials.vimeo && (
+                                            <a href={member.socials.vimeo} rel="noopener noreferrer" className="social-icon-mini" title="Vimeo">
+                                                <i className="fab fa-vimeo-v"></i>
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Technologies utilisées */}
+                    <h3 className="text-center mb-4">
+                        Technologies <span className="gold">utilisées</span>
+                    </h3>
+                    <div className="row g-3 justify-content-center">
+                        {techStack.map((tech, index) => (
+                            <div className="col-6 col-md-4 col-lg-2" key={index}>
+                                <div className="glass-card p-3 text-center">
+                                    <i className={`fas ${tech.icon} fa-2x mb-2`} style={{ color: 'var(--gold)' }}></i>
+                                    <p className="mb-0" style={{ fontSize: '0.85rem', fontWeight: 500 }}>{tech.name}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             {/* Équipement */}
-            <section className="section-padding" style={{ background: 'var(--surface)' }}>
+            <section className="section-padding">
                 <div className="container">
                     <h2 className="section-title text-center mb-5">Notre <span className="gold">équipement</span></h2>
                     <div className="row g-4">
@@ -122,7 +234,7 @@ export default function Studio() {
             </section>
 
             {/* Services */}
-            <section className="section-padding" id="services">
+            <section className="section-padding" style={{ background: 'var(--surface)' }} id="services">
                 <div className="container">
                     <h2 className="section-title text-center mb-5">Nos <span className="gold">prestations</span></h2>
                     <div className="row g-4">
@@ -134,7 +246,7 @@ export default function Studio() {
                                         <div>
                                             <h5 className="mb-1">{service.title}</h5>
                                             <span className="badge" style={{ background: 'var(--gold)', color: '#0a0a0f' }}>
-                        {service.price}
+                        Sur devis
                       </span>
                                         </div>
                                     </div>
@@ -147,7 +259,7 @@ export default function Studio() {
             </section>
 
             {/* Galerie */}
-            <section className="section-padding" style={{ background: 'var(--surface)' }} id="gallery">
+            <section className="section-padding" id="gallery">
                 <div className="container">
                     <h2 className="section-title text-center mb-5">Galerie <span className="gold">photos</span></h2>
                     <div className="row g-3">
@@ -168,7 +280,7 @@ export default function Studio() {
             </section>
 
             {/* CTA */}
-            <section className="section-padding text-center">
+            <section className="section-padding text-center" style={{ background: 'var(--surface)' }}>
                 <div className="container">
                     <div className="glass-card p-5">
                         <h2 className="section-title">Prêt à <span className="gold">créer</span> ?</h2>
